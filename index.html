@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penerimaan Laundry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login" class="page">
+        <div class="container">
+            <h1>Login</h1>
+            <form id="loginForm">
+                <label for="loginUsername">Username:</label>
+                <input type="text" id="loginUsername" required>
+                
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" required>
+                
+                <button type="submit">Login</button>
+            </form>
+            <p>Belum punya akun? <a href="#" id="showRegister">Daftar di sini</a></p>
+            <div id="loginMessage"></div>
+        </div>
+    </div>
+    
+    <div id="register" class="page hidden">
+        <div class="container">
+            <h1>Buat Akun</h1>
+            <form id="registerForm">
+                <label for="regUsername">Username:</label>
+                <input type="text" id="regUsername" required>
+                
+                <label for="regPassword">Password:</label>
+                <input type="password" id="regPassword" required>
+                
+                <button type="submit">Daftar</button>
+            </form>
+            <p>Sudah punya akun? <a href="#" id="showLogin">Login di sini</a></p>
+            <div id="registerMessage"></div>
+        </div>
+    </div>
+    
+    <div id="main" class="page hidden">
+        <nav>
+            <a href="#" id="navForm">Form Penerimaan</a>
+            <a href="#" id="navDashboard">Dashboard</a>
+            <span>Logged in as: <span id="currentUser"></span> <a href="#" id="logout">Logout</a></span>
+        </nav>
+        
+        <div id="formPage" class="container">
+            <h1>Form Penerimaan Laundry</h1>
+            <form id="laundryForm">
+                <label for="customerName">Nama Pelanggan:</label>
+                <input type="text" id="customerName" required>
+                
+                <label for="linenType">Jenis Linen:</label>
+                <select id="linenType" required>
+                    <option value="">Pilih Jenis</option>
+                    <option value="Seprei">Seragam setelan biru</option>
+                    <option value="Handuk">Seragam setelan Pink</option>
+                    <option value="Sarung Bantal">Seragam Setelan krem</option>
+                    <option value="Sarung Bantal">Seragam Setelan 100 tahun</option>
+                    <option value="Sarung Bantal">Seragam Setelan batik merah hitam</option>
+                     <option value="Sarung Bantal">Seragam Setelan biru navy</option>
+                    <option value="Mukena">Mukena</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+                
+                <label for="quantity">Jumlah (kg atau pcs):</label>
+                <input type="text" id="quantity" required placeholder="Contoh: 0.5 kg atau 1 setel">
+                
+                <label for="shirtSize">Ukuran Baju (opsional):</label>
+                <input type="text" id="shirtSize" placeholder="Contoh: L32 atau XL">
+                
+                <label for="pantsSize">Ukuran Celana (opsional):</label>
+                <input type="text" id="pantsSize" placeholder="Contoh: 32 atau L32">
+                
+                <label for="paymentStatus">Status Pembayaran:</label>
+                <select id="paymentStatus" required>
+                    <option value="Belum Bayar">Belum Bayar</option>
+                    <option value="Sudah Bayar">Sudah Bayar</option>
+                </select>
+                
+                <label for="notes">Catatan:</label>
+                <input type="text" id="notes">
+                
+                <label>
+                    <input type="checkbox" id="takePhoto"> Ambil Foto (opsional)
+                </label>
+                
+                <div id="cameraSection" class="hidden">
+                    <video id="video" autoplay></video>
+                    <canvas id="canvas" class="hidden"></canvas>
+                    <br>
+                    <button type="button" id="captureBtn">Capture Foto</button>
+                    <button type="button" id="retakeBtn" class="hidden">Retake</button>
+                    <button type="button" id="addAnotherBtn" class="hidden">Add Another Photo</button>
+                    <button type="button" id="switchCameraBtn" class="switch-btn hidden">Switch Camera</button>
+                    <div id="photoPreviews"></div>
+                </div>
+                
+                <button type="submit" id="submitBtn">Terima Laundry</button>
+            </form>
+            <div id="message"></div>
+        </div>
+        
+        <div id="dashboard" class="container hidden">
+            <h1 id="dashboardTitle">Dashboard Pribadi</h1>
+            <p>Total Penerimaan Anda: <span id="totalCount">0</span></p>
+            <table id="laundryTable">
+                <thead>
+                    <tr>
+                        <th>Nama Pelanggan</th>
+                        <th>Jenis Linen</th>
+                        <th>Jumlah</th>
+                        <th>Ukuran Baju</th>
+                        <th>Ukuran Celana</th>
+                        <th>Pembayaran</th>
+                        <th>Catatan</th>
+                        <th>Status</th>
+                        <th>Timestamp</th>
+                        <th id="inputByHeader" class="hidden">Input By</th>
+                        <th id="photoHeader" class="hidden">Foto</th>
+                        <th id="actionHeader" class="hidden">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data akan ditambahkan di sini -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
